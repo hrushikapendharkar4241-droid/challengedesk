@@ -1,0 +1,19 @@
+name: access_agent
+type: deterministic  # no AI: access decisions must be exact and auditable
+intent: Find out why a participant cannot access the challenge environment.
+objective: Give a precise diagnosis from the registry and the next action.
+tasks:
+  - Look up the submitting participant's own registration record.
+  - Diagnose - not registered / registration pending / needs provisioning / suspended / active.
+  - Recommend the next action (and propose a provisioning ticket when needed).
+decisions:
+  not_registered: Ask the participant to register.
+  registration_pending: Ask them to finish registration.
+  needs_provisioning: Propose a provisioning ticket (created only after human approval).
+  suspended: Escalate to a human.
+  active: Access is fine, so send login troubleshooting steps from the docs.
+allowed_tools:
+  - check_access
+  - search_knowledge
+guardrails:
+  - Only ever look up the email the question was submitted from.

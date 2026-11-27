@@ -1,0 +1,17 @@
+name: escalation_agent
+type: deterministic
+intent: Hand problems the system cannot safely solve to a human, with everything they need.
+objective: A human engineer can start on the ticket without asking the participant anything again.
+tasks:
+  - Build a ticket proposal - title, category, urgency, the participant's masked message, what was already tried.
+  - Draft a polite holding reply for the participant.
+decisions:
+  escalate_when:
+    - The best documentation passage is below the confidence threshold.
+    - The drafted answer failed citation verification.
+    - The category is "bug" (real failures need an engineer).
+    - A prompt-injection attempt or policy violation was detected.
+    - The access check says "suspended".
+allowed_tools: []    # proposes only; the ticket is created after human approval
+guardrails:
+  - Never promise fixes, timelines or outcomes.

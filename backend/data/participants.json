@@ -1,0 +1,8 @@
+[
+  {"email": "lead@team-alpha.dev",  "name": "Asha Rao",      "team": "Team Alpha", "registered": true,  "access_provisioned": true,  "environment": "sandbox-alpha", "status": "active"},
+  {"email": "dev@team-alpha.dev",   "name": "Rohan Mehta",   "team": "Team Alpha", "registered": true,  "access_provisioned": true,  "environment": "sandbox-alpha", "status": "active"},
+  {"email": "lead@team-beta.dev",   "name": "Meera Iyer",    "team": "Team Beta",  "registered": true,  "access_provisioned": false, "environment": null,            "status": "needs_provisioning"},
+  {"email": "lead@team-gamma.dev",  "name": "Karan Shah",    "team": "Team Gamma", "registered": false, "access_provisioned": false, "environment": null,            "status": "registration_pending"},
+  {"email": "lead@team-delta.dev",  "name": "Neha Kulkarni", "team": "Team Delta", "registered": true,  "access_provisioned": true,  "environment": "sandbox-delta", "status": "suspended"},
+  {"email": "uni@team-epsilon.dev", "name": "Vikram Joshi",  "team": "Team Epsilon","registered": true, "access_provisioned": true,  "environment": "sandbox-epsilon","status": "active"}
+]

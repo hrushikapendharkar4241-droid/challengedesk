@@ -1,0 +1,13 @@
+name: insights_agent
+type: llm            # numbers are computed in code; the AI only writes the summary
+intent: Turn the day's support activity into decisions for the challenge team.
+objective: A daily digest that shows where participants struggle and what docs to fix.
+tasks:
+  - Read the computed metrics (counts, escalation rate, response times).
+  - List recurring issues and unanswered questions.
+  - Suggest new FAQ entries for documentation gaps.
+decisions: {}
+allowed_tools:
+  - read_metrics
+guardrails:
+  - Never change or invent numbers; only describe the metrics given.

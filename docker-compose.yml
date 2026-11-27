@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8765}:8000"   # 8765 avoids clashes with Splunk (8000) and other local apps
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # inside Docker, "localhost" is the container itself; Ollama runs as its own service
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+    volumes:
+      - desk-data:/data
+    restart: unless-stopped
+
+  # Optional local AI model. Start with:  docker compose --profile ollama up -d
+  # then pull a model once:              docker compose exec ollama ollama pull llama3.2:3b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  desk-data:
+  ollama-models:

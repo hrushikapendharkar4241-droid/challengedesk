@@ -1,0 +1,13 @@
+name: approval_workflow
+type: deterministic
+intent: Carry out an action only after a support team member approves it.
+objective: Nothing reaches a participant, and no ticket is created, without a human decision.
+tasks:
+  - On approve - post the (possibly edited) reply and create any proposed ticket.
+  - On reject - create an escalation ticket with the reviewer's reason.
+decisions: {}
+allowed_tools:
+  - post_reply
+  - create_ticket
+guardrails:
+  - Runs only from the support API, which requires the support token.

@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+backend/data/*.db
+backend/eval/results/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+
+# personal study notes (kept local)
+LEARNING.md
+NOTES.md
